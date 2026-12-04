@@ -3,6 +3,7 @@ CATEGORIES.splice(1,0,['journal','Byggjournal','✎']);
 const SITE_JOURNAL={
  purpose:'Här följer du arbetet med webbplatsen: vad som är klart och vilka förbättringar som står näst på tur. Journalen gäller sidans utveckling, inte dina framsteg i spelet.',
  completed:[
+ ['Legacy Points: enkla vägar och poängexempel','Ny guide till milstolpar, exempel för 5, 10 och 16 poäng, första dungeonserien och val av perks.'],
  ['En mer äventyrlig form','Mörka trätoner, mässingsramar och en journal i pergamenttoner. Områdenas egna färgteman finns kvar.'],
  ['Byggjournal och nästa fem aktiviteter','En gemensam arbetslista i webbplatsens källkod. Status ändras när arbetet genomförs och publiceras.'],
  ['Revision av innehållet','Identifierade luckor i fullständiga hemlighetsguider, boklistor, titlar och filtrering. Prioriteringarna nedan bygger på revisionen.'],
