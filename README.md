@@ -85,3 +85,10 @@ Raidplaneraren visar nu bossfighten först och kalender/trupp i en hopfällbar s
 ## Redaktionell språkprofil
 
 Synliga texter använder sakliga rubriker, konkreta instruktioner och vedertagna speltermer. Slogans och skämtsamma formuleringar har ersatts i navigation, startsida, guider och verktyg. Lore behåller berättelsens innehåll och attribution. Guide-ID:n, länkar och nycklar för sparade anteckningar är oförändrade.
+
+
+## Områdesguider: införande i hela katalogen
+
+[Införandeplanen](ZONE-ROLLOUT.md) omfattar de 44 zonerna/reseområdena och sex huvudstäderna. `zone-field-data.js` innehåller individuella hållpunkter, kontakter, valda uppdragsspår och serviceunderlag; `zone-field-ui.js` visar dem i en gemensam navigering. Duskwoods pilot i `field-guides.js` bevaras. Huvudstäder har stadsärenden, Deadwind Pass är en resezon och Moonglade ett klassnav.
+
+Införd struktur betyder inte att alla quests eller servicekoordinater är liveverifierade. Classic-underlag, specifika Forever-källor och redaktionella råd markeras separat. Inga befintliga guide-ID:n eller checklistesteg har bytts. Den publika byggjournalen är fortsatt borttagen.

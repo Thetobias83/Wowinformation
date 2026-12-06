@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const root=path.join(__dirname,'..');
-const files=['data.js','world.js','professions.js','dungeons.js','details.js','research.js','lore.js','lore-more.js','dungeon-runs.js','player-guides.js','calculators.js','player-ui.js','auction-house.js','raid-planner.js','camping.js','cities.js','legacy.js','field-guides.js','scenes.js'];
+const files=['data.js','world.js','professions.js','dungeons.js','details.js','research.js','lore.js','lore-more.js','dungeon-runs.js','player-guides.js','calculators.js','player-ui.js','auction-house.js','raid-planner.js','camping.js','cities.js','legacy.js','field-guides.js','zone-field-data.js','zone-field-ui.js','scenes.js'];
 const data=vm.runInNewContext(files.map(p=>fs.readFileSync(path.join(root,p),'utf8')).join('\n')+';({GUIDES,SOURCES,CATEGORIES,ZONE_BOOK,PROFESSION_BOOK,LORE_CHAPTERS,scene})');
 test('every guide has a unique routable ID and a valid category',()=>{
  const ids=new Set();for(const g of data.GUIDES){assert.match(g.id,/^[a-z0-9-]+$/);assert(!ids.has(g.id),g.id);ids.add(g.id);assert(data.CATEGORIES.some(c=>c[0]===g.category));assert(g.title&&g.intro&&g.subtitle);}
@@ -68,3 +68,5 @@ test('practical gold guides include a method, selling plan and stop criteria',()
  for(const g of list){assert(g.farmPlan.needs&&g.farmPlan.targets.length&&g.farmPlan.sell&&g.farmPlan.stop);assert.equal(g.steps.length,4);}
  const workflow=fs.readFileSync(path.join(root,'.github/workflows/pages.yml'),'utf8');for(const f of ['player-guides.js','calculators.js','player-ui.js'])assert(workflow.includes(f),f);
 });
+
+test('all 50 zones have sourced rollout profiles without changing saved checklist steps',()=>{const zones=data.GUIDES.filter(g=>g.category==='zones');assert.equal(zones.length,50);assert.equal(zones.filter(g=>g.city).length,6);const prior=vm.runInNewContext(files.filter(f=>!['zone-field-data.js','zone-field-ui.js'].includes(f)).map(p=>fs.readFileSync(path.join(root,p),'utf8')).join('\n')+';GUIDES');for(const g of zones){const p=g.atlasProfile;assert(p&&p.source&&p.scope,g.id);assert.equal(p.landmarks.length,3,g.id);assert(data.SOURCES[p.source],g.id);if(!g.fieldGuide){assert(p.contact.name&&p.contact.place&&p.contact.task,g.id);assert(p.quest.start&&p.quest.actions.length===2,g.id);assert(p.service,g.id);}assert.equal(JSON.stringify(g.steps),JSON.stringify(prior.find(x=>x.id===g.id).steps),g.id);for(const id of p.discoveries){const d=data.GUIDES.find(x=>x.id===id);assert(d&&d.category==='secrets',id);assert(d.related.includes(g.id),id);}}});
